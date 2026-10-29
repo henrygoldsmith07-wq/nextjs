@@ -79,3 +79,12 @@ test('.env.example documents DATABASE_URL', async () => {
   const example = await readFile(new URL('../../.env.example', import.meta.url), 'utf8')
   assert.match(example, /^DATABASE_URL=/m)
 })
+
+test('GET /api/users explicitly prevents caching both success and error responses', async () => {
+  const route = await readFile(new URL('../app/api/users/route.ts', import.meta.url), 'utf8')
+
+  assert.match(route, /export const dynamic = ['"]force-dynamic['"]/)
+  assert.equal((route.match(/Cache-Control/g) ?? []).length, 2)
+  assert.match(route, /['"]Cache-Control['"]:\s*['"]no-store['"]/)
+  assert.match(route, /status: 500, headers: \{\s*['"]Cache-Control['"]: ['"]no-store['"] \}/)
+})

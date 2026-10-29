@@ -11,9 +11,12 @@ export async function GET() {
       .orderBy((user) => user.createdAt.desc())
       .all()
 
-    return Response.json(users)
+    return Response.json(users, { headers: { 'Cache-Control': 'no-store' } })
   } catch (error) {
     console.error('GET /api/users failed:', error)
-    return Response.json({ error: 'Failed to load users' }, { status: 500 })
+    return Response.json(
+      { error: 'Failed to load users' },
+      { status: 500, headers: { 'Cache-Control': 'no-store' } },
+    )
   }
 }
