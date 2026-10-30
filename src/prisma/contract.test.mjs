@@ -88,3 +88,11 @@ test('GET /api/users explicitly prevents caching both success and error response
   assert.match(route, /['"]Cache-Control['"]:\s*['"]no-store['"]/)
   assert.match(route, /status: 500, headers: \{\s*['"]Cache-Control['"]: ['"]no-store['"] \}/)
 })
+
+test('GET /api/users includes posts and orders users newest first', async () => {
+  const route = await readFile(new URL('../app/api/users/route.ts', import.meta.url), 'utf8')
+
+  assert.match(route, /\.orm\.public\.User\.include\(['"]posts['"]\)/)
+  assert.match(route, /\.orderBy\(\(user\) => user\.createdAt\.desc\(\)\)/)
+  assert.match(route, /\.all\(\)/)
+})
