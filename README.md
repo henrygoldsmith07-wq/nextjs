@@ -25,8 +25,23 @@ bun run db:seed
 bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The JSON endpoint is
-available at [http://localhost:3000/api/users](http://localhost:3000/api/users).
+Open [http://localhost:3000](http://localhost:3000). The JSON endpoint at
+[http://localhost:3000/api/users](http://localhost:3000/api/users) returns the
+seeded users with their posts; if the database is unreachable it responds with
+a JSON error body and HTTP status 500.
+
+## Checks
+
+The contract sanity checks are fully offline (no database required):
+
+```bash
+bun run test
+```
+
+They verify that `src/prisma/contract.json` and `src/prisma/contract.d.ts`
+carry the same profile/storage/execution hashes, that every root in the
+contract points at a model that still exists, and that the `User` and `Post`
+models used by the app are still declared in `src/prisma/contract.prisma`.
 
 ## Deploy to Prisma Compute
 
