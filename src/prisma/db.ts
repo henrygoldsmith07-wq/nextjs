@@ -16,7 +16,9 @@ export function getDb() {
   }
 
   const url = process.env.DATABASE_URL
-  if (!url) throw new Error('DATABASE_URL is required')
+  if (!url) {
+    throw new Error('DATABASE_URL is required. Set it in .env or connect the app to Prisma Compute.')
+  }
 
   client = postgres<Contract>({ contractJson, url })
   return client

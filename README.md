@@ -27,6 +27,18 @@ bun run dev
 
 Open [http://localhost:3000](http://localhost:3000). The JSON endpoint is
 available at [http://localhost:3000/api/users](http://localhost:3000/api/users).
+If the database is unavailable, the endpoint responds with a JSON error and
+HTTP 503 instead of an HTML error page.
+
+## Tests
+
+The route tests need no database. They run TypeScript directly with Node, so
+Node 24 or newer is required:
+
+```bash
+bun run test
+bun run typecheck
+```
 
 ## Deploy to Prisma Compute
 
