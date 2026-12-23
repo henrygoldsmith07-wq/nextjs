@@ -54,6 +54,11 @@ test('formatJoined handles an invalid date without throwing', () => {
   assert.equal(formatJoined('not a date'), '—')
 })
 
+test('formatJoined formats the UTC date regardless of the runtime timezone', () => {
+  assert.equal(formatJoined('2026-07-04T23:30:00.000Z'), '4 Jul 2026')
+  assert.equal(formatJoined('2026-01-04T00:30:00.000Z'), '4 Jan 2026')
+})
+
 test('readUsersResponse returns the user list on success', async () => {
   const response = new Response(JSON.stringify([user]), { status: 200 })
   assert.deepEqual(await readUsersResponse(response), [user])
