@@ -42,9 +42,17 @@ bun run typecheck
 
 ## Deploy to Prisma Compute
 
-Connect this repository to Prisma Cloud, then push the branch. The included
+Connect this repository to Prisma Cloud, then push to `main`. The included
 GitHub Actions workflow runs Composer, which provisions Prisma Postgres,
-applies the Prisma 8 contract, and deploys the Next.js service.
+applies the Prisma 8 contract, and deploys the Next.js service. Other branches
+do not deploy automatically; run the workflow manually to create a preview.
+
+## Security headers
+
+`next.config.ts` disables the `X-Powered-By` header and sends the baseline
+security headers (`X-Content-Type-Options`, `X-Frame-Options`,
+`Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security` and
+`X-DNS-Prefetch-Control`) on every response.
 
 ```bash
 bun run compute:connect
