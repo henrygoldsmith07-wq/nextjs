@@ -51,6 +51,32 @@ export function toUserRow(user: User): UserRow {
   }
 }
 
+function isPost(value: unknown): value is Post {
+  if (!value || typeof value !== 'object') return false
+  const post = value as Record<string, unknown>
+  return (
+    typeof post.id === 'number' &&
+    typeof post.title === 'string' &&
+    (post.content === null || typeof post.content === 'string') &&
+    typeof post.published === 'boolean' &&
+    typeof post.createdAt === 'string'
+  )
+}
+
+function isUser(value: unknown): value is User {
+  if (!value || typeof value !== 'object') return false
+  const user = value as Record<string, unknown>
+  return (
+    typeof user.id === 'number' &&
+    typeof user.email === 'string' &&
+    (user.username === null || typeof user.username === 'string') &&
+    (user.name === null || typeof user.name === 'string') &&
+    typeof user.createdAt === 'string' &&
+    Array.isArray(user.posts) &&
+    user.posts.every(isPost)
+  )
+}
+
 export function isTimeoutReason(reason: unknown): boolean {
   return reason instanceof DOMException && reason.name === 'TimeoutError'
 }
@@ -66,6 +92,8 @@ export async function readUsersResponse(response: Response): Promise<User[]> {
     throw new Error(message)
   }
 
-  if (!Array.isArray(body)) throw new Error('Unexpected response from the API.')
-  return body as User[]
+  if (!Array.isArray(body) || !body.every(isUser)) {
+    throw new Error('Unexpected response from the API.')
+  }
+  return body
 }
