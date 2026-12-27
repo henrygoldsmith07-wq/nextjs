@@ -32,7 +32,7 @@ HTTP 503 instead of an HTML error page.
 
 ## Tests
 
-The route tests need no database. They run TypeScript directly with Node, so
+The tests need no database. They run TypeScript directly with Node, so
 Node 24 or newer is required:
 
 ```bash
@@ -46,13 +46,6 @@ Connect this repository to Prisma Cloud, then push to `main`. The included
 GitHub Actions workflow runs Composer, which provisions Prisma Postgres,
 applies the Prisma 8 contract, and deploys the Next.js service. Other branches
 do not deploy automatically; run the workflow manually to create a preview.
-
-## Security headers
-
-`next.config.ts` disables the `X-Powered-By` header and sends the baseline
-security headers (`X-Content-Type-Options`, `X-Frame-Options`,
-`Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security` and
-`X-DNS-Prefetch-Control`) on every response.
 
 ```bash
 bun run compute:connect
@@ -73,9 +66,16 @@ After connecting, open the running service with:
 bun run compute:open
 ```
 
-Each push creates a build. To stream the full build log, copy the build ID
-from the GitHub check run and run:
+Each push to `main` creates a build. To stream the full build log, copy the
+build ID from the GitHub check run and run:
 
 ```bash
 bunx prisma build logs <build-id>
 ```
+
+## Security headers
+
+`next.config.ts` disables the `X-Powered-By` header and sends the baseline
+security headers (`X-Content-Type-Options`, `X-Frame-Options`,
+`Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security` and
+`X-DNS-Prefetch-Control`) on every response.
