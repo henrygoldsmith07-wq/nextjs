@@ -75,3 +75,21 @@ test('readUsersResponse rejects a non-list success body', async () => {
   const response = new Response(JSON.stringify({ users: [] }), { status: 200 })
   await assert.rejects(readUsersResponse(response), /Unexpected response/)
 })
+
+test('readUsersResponse rejects rows that are missing the user fields', async () => {
+  const response = new Response(JSON.stringify([{ id: 1 }]), { status: 200 })
+  await assert.rejects(readUsersResponse(response), /Unexpected response/)
+})
+
+test('readUsersResponse rejects a null row and a missing post list', async () => {
+  const nullRow = new Response(JSON.stringify([null]), { status: 200 })
+  await assert.rejects(readUsersResponse(nullRow), /Unexpected response/)
+
+  const noPosts = new Response(JSON.stringify([{ ...user, posts: undefined }]), { status: 200 })
+  await assert.rejects(readUsersResponse(noPosts), /Unexpected response/)
+})
+
+test('readUsersResponse rejects a post that is missing its fields', async () => {
+  const badPost = new Response(JSON.stringify([{ ...user, posts: [{ id: 1 }] }]), { status: 200 })
+  await assert.rejects(readUsersResponse(badPost), /Unexpected response/)
+})
