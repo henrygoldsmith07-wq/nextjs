@@ -10,7 +10,7 @@
     "dev": "next dev",
     "build": "bun run contract:emit && next build",
     "start": "node .next/standalone/server.js",
-    "test": "node --test next.config.test.ts src/app/api/users/handler.test.ts src/app/users.test.ts",
+    "test": "node --test \"*.test.ts\" \"src/**/*.test.ts\"",
     "typecheck": "tsc --noEmit --incremental false",
     "contract:emit": "prisma contract emit",
     "migration:plan": "prisma migration plan",
