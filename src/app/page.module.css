@@ -290,7 +290,8 @@
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+.panel:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }

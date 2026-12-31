@@ -19,6 +19,7 @@ const statusText: Record<State['status'], string> = {
 export default function UsersPanel() {
   const [state, setState] = useState<State>({ status: 'loading' })
   const request = useRef<AbortController | null>(null)
+  const panel = useRef<HTMLElement>(null)
 
   const load = useCallback(async () => {
     request.current?.abort()
@@ -60,7 +61,7 @@ export default function UsersPanel() {
       : statusText[state.status]
 
   return (
-    <section aria-labelledby="users-heading">
+    <section ref={panel} tabIndex={-1} className={styles.panel} aria-labelledby="users-heading">
       <header className={styles.hero}>
         <h1 className={styles.heading} id="users-heading">
           {count === null ? (
@@ -105,7 +106,14 @@ export default function UsersPanel() {
               Compute.
             </p>
           )}
-          <button type="button" className={styles.retry} onClick={() => void load()}>
+          <button
+            type="button"
+            className={styles.retry}
+            onClick={() => {
+              panel.current?.focus({ preventScroll: true })
+              void load()
+            }}
+          >
             Retry
           </button>
         </div>
