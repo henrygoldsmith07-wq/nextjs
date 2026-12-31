@@ -45,7 +45,8 @@ bun run typecheck
 on every path with `X-Powered-By` off, the users panel imported and rendered by
 the home page, every light colour token redefined in the dark palette, every
 `var(--token)` defined, and WCAG AA contrast for the text token pairs in both
-modes.
+modes. It also fails when the docs or the UI name a `bun run` script that is
+not in `package.json`, or when a script points at a file that does not exist.
 
 ## Deploy to Prisma Compute
 

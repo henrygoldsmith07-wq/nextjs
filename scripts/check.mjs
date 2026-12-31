@@ -140,6 +140,41 @@ for (const [mode, map] of [['light', lightTokens], ['dark', darkTokens]]) {
   })
 }
 
+const pkg = JSON.parse(read('package.json'))
+const scriptNames = new Set(Object.keys(pkg.scripts ?? {}))
+const namedSources = [
+  ['README.md', read('README.md')],
+  ...['src/app/page.tsx', 'src/app/users-panel.tsx', 'src/app/users.ts'].map((path) => [path, read(path)]),
+]
+
+await check('artefacts: every "bun run <script>" named in docs or UI exists', async () => {
+  const missing = []
+  for (const [file, text] of namedSources) {
+    for (const [, name] of text.matchAll(/bun run ([a-z0-9:_-]+)/g)) {
+      if (!scriptNames.has(name)) missing.push(file + ': bun run ' + name)
+    }
+  }
+  assert.deepEqual(missing, [], 'unknown scripts: ' + missing.join(', '))
+})
+await check('artefacts: files named inside those scripts exist, and .env.example is present', async () => {
+  const missing = []
+  for (const [name, command] of Object.entries(pkg.scripts ?? {})) {
+    for (const [, file] of String(command).matchAll(/(?:^|\s)((?:src|scripts)\/[\w./-]+\.(?:ts|tsx|mjs|js))/g)) {
+      try {
+        read(file)
+      } catch {
+        missing.push(name + ' -> ' + file)
+      }
+    }
+  }
+  try {
+    read('.env.example')
+  } catch {
+    missing.push('.env.example')
+  }
+  assert.deepEqual(missing, [], 'missing artefacts: ' + missing.join(', '))
+})
+
 if (failures.length > 0) {
   console.error('\n' + failures.length + ' check(s) failed')
   process.exit(1)
