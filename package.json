@@ -11,6 +11,7 @@
     "build": "bun run contract:emit && next build",
     "start": "node .next/standalone/server.js",
     "test": "node --test next.config.test.ts src/app/api/users/handler.test.ts src/app/users.test.ts",
+    "check": "node scripts/check.mjs",
     "typecheck": "tsc --noEmit --incremental false",
     "contract:emit": "prisma contract emit",
     "migration:plan": "prisma migration plan",

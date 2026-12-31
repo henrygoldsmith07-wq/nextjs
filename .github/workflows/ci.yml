@@ -21,6 +21,7 @@ jobs:
           node-version: 24
       - run: bun install --frozen-lockfile
       - run: bun run test
+      - run: bun run check
       - run: bun run typecheck
       - run: bun run build
       - run: git diff --exit-code -- src/prisma/contract.json src/prisma/contract.d.ts
