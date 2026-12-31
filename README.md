@@ -37,8 +37,15 @@ Node 24 or newer is required:
 
 ```bash
 bun run test
+bun run check
 bun run typecheck
 ```
+
+`bun run check` runs the scripted factory checks: all seven security headers
+on every path with `X-Powered-By` off, the users panel imported and rendered by
+the home page, every light colour token redefined in the dark palette, every
+`var(--token)` defined, and WCAG AA contrast for the text token pairs in both
+modes.
 
 ## Deploy to Prisma Compute
 
